@@ -1,4 +1,3 @@
-import type { DeepPartial } from 'unocss'
 import type { Edge } from './edge'
 
 export interface ResizableBorderConfig {
@@ -40,7 +39,7 @@ export interface ResizableConfig {
    * @default 5
    */
   tolerance?: number
-  size?: DeepPartial<ResizableSizeConfig>
+  size?: { [K in keyof ResizableSizeConfig]?: Partial<ResizableSizeConfig[K]> }
   scale?: number
   onSizeChange?: (size: { width: number, height: number }) => void
 }
