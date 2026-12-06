@@ -31,3 +31,5 @@ jobs:
         run: nr lint
       - name: Build
         run: nr build
+      - name: Check packed exports
+        run: node scripts/check-package.mjs

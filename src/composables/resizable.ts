@@ -1,5 +1,4 @@
-import type { MaybeElementRef, MaybeRefOrGetter, Position } from '@vueuse/core'
-import type { Ref } from 'vue'
+import type { MaybeRef, MaybeRefOrGetter, Ref } from 'vue'
 import type { Edge, ResizableConfig, ResizableConfigResolved, ResizableEl } from '@/types'
 import { useEventListener, useThrottleFn } from '@vueuse/core'
 
@@ -18,7 +17,7 @@ let globalId = 0
  */
 const operatingId = ref<number | null>(null)
 
-export function useResizable(el: MaybeElementRef<ResizableEl | null>, resizableConfig?: MaybeRefOrGetter<ResizableConfig>) {
+export function useResizable(el: MaybeRef<ResizableEl | null>, resizableConfig?: MaybeRefOrGetter<ResizableConfig>) {
   const id = ++globalId
 
   const config = computed(() => {
@@ -76,7 +75,7 @@ interface PointerEventHandlers {
 }
 
 export function registerPointerEvents(
-  el: MaybeElementRef<HTMLElement | null>,
+  el: MaybeRef<HTMLElement | null>,
   config: ResizableConfigResolved,
   paused: Ref<boolean>,
   handlers?: PointerEventHandlers,
@@ -99,8 +98,8 @@ export function registerPointerEvents(
   const isDragging = ref(false)
   const canDrag = ref(false)
   const moveType = ref<Edge | null>(null)
-  const previousPosition = ref<Position>({ x: 0, y: 0 })
-  const deltaPosition = ref<Position>({ x: 0, y: 0 })
+  const previousPosition = ref({ x: 0, y: 0 })
+  const deltaPosition = ref({ x: 0, y: 0 })
 
   watchEffect(() => {
     if (paused.value)
